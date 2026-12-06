@@ -54,3 +54,9 @@ fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/
 if(r.ok){f.reset();fa.textContent='Dziękuję! Odezwę się w ciągu 24 godzin, by umówić bezpłatną konsultację.';fa.style.display='block';
 dataLayer.push({event:'formularz_wyslany'});
 }else throw 0}).catch(function(){fa.textContent='Nie udało się wysłać. Napisz do mnie na Messengerze lub na kwiecinski.k21@gmail.com.';fa.style.display='block'})});
+
+/* mobile: zwijany cennik i certyfikaty */
+(function(){var mq=window.matchMedia('(max-width:900px)');
+if(mq.matches){var d=document.querySelector('.certs-d');if(d)d.removeAttribute('open')}
+Array.prototype.forEach.call(document.querySelectorAll('.pr'),function(el){el.addEventListener('click',function(){if(mq.matches)el.classList.toggle('open')})});
+})();

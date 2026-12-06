@@ -172,3 +172,33 @@ body{padding-bottom:70px}#cb{padding:16px 20px;bottom:70px}
 #kontakt .two{grid-template-columns:minmax(0,640px) 1fr}#kontakt .two>div:first-child{position:relative;z-index:2}
 #kontakt .cport{position:absolute;top:0;right:0;bottom:0;width:56%;z-index:1}
 #kontakt .cport img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
+
+/* certyfikaty: na komputerze zawsze widoczne */
+details.certs-d{border:0;padding:0;margin:24px 0 0}
+.certs-d>summary{font:500 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);pointer-events:none}
+.certs-d>summary:after{content:none}
+.certs-d .certs{margin-top:14px}
+@media(max-width:900px){
+/* cookies: karta u góry ekranu, poza paskami przeglądarki */
+#cb{top:calc(10px + env(safe-area-inset-top));bottom:auto;left:10px;right:10px;border:1px solid var(--line2);border-radius:16px;padding:16px;transform:translateY(-140%);box-shadow:0 12px 40px rgba(0,0,0,.6)}
+#cb.on{transform:none}
+#cb .w{gap:12px}#cb .w>span{font-size:13px}
+#cb .w>span:last-child{width:100%}#cb .w>span:last-child .btn{flex:1;min-height:46px;font-size:15px;padding:0 10px}
+.mob{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+/* certyfikaty zwinięte */
+.certs-d>summary{pointer-events:auto;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:14px 20px;color:var(--txt)}
+.certs-d>summary:after{content:"+";color:var(--lime);font:300 24px Inter;letter-spacing:0}
+.certs-d[open]>summary:after{content:"–"}
+/* cennik: nazwa i cena w jednym wierszu, szczegóły po dotknięciu */
+.pr,.pk summary{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:20px 34px 20px 0;position:relative;cursor:pointer}
+.pr .t,.pk summary .t{font-size:24px}
+.pr .v,.pk summary .v{font-size:26px;text-align:right;margin:0}
+.pr small,.pk summary small{display:none!important}
+.pr.open small,.pk[open] summary small{display:block!important}
+.pr .v small,.pk summary .v small{max-width:150px;margin-left:auto}
+.pr:after{content:"+";position:absolute;right:0;top:22px;color:var(--lime);font:300 26px Inter}
+.pr.open:after{content:"–"}
+.pk summary:after{top:22px}
+.pr .badge,.pk-r .badge{display:inline-block;margin:6px 0 0}
+.pk-r{padding:14px 16px}.pk-r span{font-size:21px}.pk-r b{font-size:24px;white-space:nowrap}
+}
