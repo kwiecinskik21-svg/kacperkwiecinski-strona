@@ -16,8 +16,18 @@ if(rg){rg.oninput=function(){bf.style.clipPath='polygon(0 0,'+rg.value+'% 0,'+rg
 /* karuzela opinii */
 var car=document.getElementById('car');
 function go(d){car.scrollBy({left:d*Math.min(car.clientWidth*.8,440),behavior:'smooth'})}
-document.getElementById('prev').onclick=function(){go(-1)};
-document.getElementById('next').onclick=function(){go(1)};
+document.getElementById('prev').onclick=function(){go(-1);hold()};
+document.getElementById('next').onclick=function(){go(1);hold()};
+/* automatyczne przewijanie (pauza po interakcji; wyłączone przy reduced-motion) */
+var paused=false,holdT=null;
+function hold(){paused=true;clearTimeout(holdT);holdT=setTimeout(function(){paused=false},10000)}
+['mouseenter','focusin','touchstart','pointerdown','wheel'].forEach(function(ev){car.addEventListener(ev,hold,{passive:true})});
+car.addEventListener('mouseleave',function(){clearTimeout(holdT);holdT=setTimeout(function(){paused=false},1500)});
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){setInterval(function(){
+if(paused||document.hidden)return;
+var end=car.scrollLeft+car.clientWidth>=car.scrollWidth-8;
+if(end)car.scrollTo({left:0,behavior:'smooth'});else go(1)},4500)}
 
 /* certyfikaty */
 var md=document.getElementById('md'),ci=document.getElementById('ci');
