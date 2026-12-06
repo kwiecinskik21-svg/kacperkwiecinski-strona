@@ -87,7 +87,7 @@ p{margin:0}img{max-width:100%;display:block}a{color:inherit}
 details{border-bottom:1px solid var(--line2);padding:22px 0}details:first-of-type{border-top:1px solid var(--line2);margin-top:40px}
 summary{font:400 26px 'Instrument Serif',serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--lime);font:300 28px Inter}
-details[open] summary:after{content:"–"}details p{margin-top:12px;color:var(--mut)}
+details[open]>summary:after{content:"–"}details p{margin-top:12px;color:var(--mut)}
 /* contact */
 .contact{text-align:left}
 .contact h2{font-size:clamp(48px,7vw,104px);line-height:1}
@@ -208,3 +208,6 @@ details.cen{border:0;padding:0;margin:40px 0 0;max-width:1000px}
 .pr .badge,.pk-r .badge{display:inline-block;margin:6px 0 0}
 .pk-r{padding:14px 16px}.pk-r span{font-size:21px}.pk-r b{font-size:24px;white-space:nowrap}
 }
+
+/* O mnie: zdjęcie nie skacze przy rozwijaniu certyfikatów */
+#o-mnie .two{align-items:start}
