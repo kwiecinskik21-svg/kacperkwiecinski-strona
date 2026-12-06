@@ -1,6 +1,6 @@
-/* Google Ads: wstaw ID konta i etykietę konwersji */
-var AW='AW-XXXXXXXXXX';
-var CONV_LABEL='ETYKIETA_KONWERSJI';
+/* Google Tag Manager: kontener ładowany dopiero po zgodzie na cookies (Consent Mode v2).
+   Konwersje i tag Google Ads konfiguruje się w panelu GTM (zdarzenie: formularz_wyslany). */
+var GTM_ID='GTM-NDS549J2';
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
 
@@ -39,7 +39,7 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-cert]'),function(b
 
 /* cookies + Consent Mode v2 */
 var cb=document.getElementById('cb'),loaded=false;
-function loadAds(){if(loaded||AW.indexOf('XXXX')>-1)return;loaded=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+AW;document.head.appendChild(s);gtag('js',new Date());gtag('config',AW)}
+function loadAds(){if(loaded)return;loaded=true;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;document.head.appendChild(s)}
 function setC(v){try{localStorage.setItem('cookieConsent',v?'accepted':'rejected')}catch(e){}var s=v?'granted':'denied';gtag('consent','update',{ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s});if(v)loadAds();cb.classList.remove('on')}
 document.getElementById('yes').onclick=function(){setC(true)};
 document.getElementById('no').onclick=function(){setC(false)};
@@ -52,5 +52,5 @@ var f=document.getElementById('f'),fa=document.getElementById('fa');
 f.addEventListener('submit',function(e){e.preventDefault();
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){
 if(r.ok){f.reset();fa.textContent='Dziękuję! Odezwę się w ciągu 24 godzin, by umówić bezpłatną konsultację.';fa.style.display='block';
-if(typeof gtag==='function'&&loaded)gtag('event','conversion',{send_to:AW+'/'+CONV_LABEL});
+dataLayer.push({event:'formularz_wyslany'});
 }else throw 0}).catch(function(){fa.textContent='Nie udało się wysłać. Napisz do mnie na Messengerze lub na kwiecinski.k21@gmail.com.';fa.style.display='block'})});
