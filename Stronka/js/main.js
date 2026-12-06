@@ -57,6 +57,6 @@ dataLayer.push({event:'formularz_wyslany'});
 
 /* mobile: zwijany cennik i certyfikaty */
 (function(){var mq=window.matchMedia('(max-width:900px)');
-if(mq.matches){var d=document.querySelector('.certs-d');if(d)d.removeAttribute('open')}
+Array.prototype.forEach.call(document.querySelectorAll('a[href="#cennik"]'),function(l){l.addEventListener('click',function(){var c=document.getElementById('cen');if(c)c.open=true})});
 Array.prototype.forEach.call(document.querySelectorAll('.pr'),function(el){el.addEventListener('click',function(){if(mq.matches)el.classList.toggle('open')})});
 })();

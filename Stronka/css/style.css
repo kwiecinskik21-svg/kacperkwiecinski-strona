@@ -173,11 +173,19 @@ body{padding-bottom:70px}#cb{padding:16px 20px;bottom:70px}
 #kontakt .cport{position:absolute;top:0;right:0;bottom:0;width:56%;z-index:1}
 #kontakt .cport img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
 
-/* certyfikaty: na komputerze zawsze widoczne */
-details.certs-d{border:0;padding:0;margin:24px 0 0}
-.certs-d>summary{font:500 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);pointer-events:none}
-.certs-d>summary:after{content:none}
+/* certyfikaty: zwijane */
+details.certs-d{border:0;padding:0;margin:24px 0 0;max-width:560px}
+.certs-d>summary{font:500 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:14px 20px;color:var(--txt);transition:border-color .2s}
+.certs-d>summary:hover{border-color:var(--lime)}
 .certs-d .certs{margin-top:14px}
+/* cały cennik zwijany */
+details.cen{border:0;padding:0;margin:40px 0 0;max-width:1000px}
+.cen>summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;border:1px solid var(--line2);border-radius:20px;padding:24px 28px;font:400 clamp(26px,3vw,36px)/1.1 'Instrument Serif',serif;transition:border-color .2s}
+.cen>summary:hover,.cen[open]>summary{border-color:var(--lime)}
+.cen>summary small{font:400 15px Inter,sans-serif;color:var(--mut);margin-left:auto}
+.cen>summary:after{content:"+";color:var(--lime);font:300 30px Inter}
+.cen[open]>summary:after{content:"–"}
+.cen .pl{margin-top:8px}
 @media(max-width:900px){
 /* cookies: karta u góry ekranu, poza paskami przeglądarki */
 #cb{top:calc(10px + env(safe-area-inset-top));bottom:auto;left:10px;right:10px;border:1px solid var(--line2);border-radius:16px;padding:16px;transform:translateY(-140%);box-shadow:0 12px 40px rgba(0,0,0,.6)}
@@ -186,9 +194,7 @@ details.certs-d{border:0;padding:0;margin:24px 0 0}
 #cb .w>span:last-child{width:100%}#cb .w>span:last-child .btn{flex:1;min-height:46px;font-size:15px;padding:0 10px}
 .mob{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 /* certyfikaty zwinięte */
-.certs-d>summary{pointer-events:auto;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:14px 20px;color:var(--txt)}
-.certs-d>summary:after{content:"+";color:var(--lime);font:300 24px Inter;letter-spacing:0}
-.certs-d[open]>summary:after{content:"–"}
+.cen>summary{padding:20px;border-radius:16px}.cen>summary small{margin-left:0;width:100%;order:3}
 /* cennik: nazwa i cena w jednym wierszu, szczegóły po dotknięciu */
 .pr,.pk summary{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:20px 34px 20px 0;position:relative;cursor:pointer}
 .pr .t,.pk summary .t{font-size:24px}
