@@ -60,3 +60,10 @@ dataLayer.push({event:'formularz_wyslany'});
 Array.prototype.forEach.call(document.querySelectorAll('a[href="#cennik"]'),function(l){l.addEventListener('click',function(){var c=document.getElementById('cen');if(c)c.open=true})});
 Array.prototype.forEach.call(document.querySelectorAll('.pr'),function(el){el.addEventListener('click',function(){if(mq.matches)el.classList.toggle('open')})});
 })();
+
+/* przyciski oferty zaznaczają opcję w formularzu */
+Array.prototype.forEach.call(document.querySelectorAll('[data-cel]'),function(a){a.addEventListener('click',function(){var s=document.querySelector('select[name="cel_wspolpracy"]');if(s)s.value=a.getAttribute('data-cel')})});
+/* pomiar kliknięć w kontakt bezpośredni (GTM: zdarzenie kontakt_klik, parametr kanal) */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),k=null;
+if(h.indexOf('m.me/')>-1)k='messenger';else if(h.indexOf('wa.me/')>-1)k='whatsapp';else if(h.indexOf('tel:')===0)k='telefon';
+if(k)dataLayer.push({event:'kontakt_klik',kanal:k})});

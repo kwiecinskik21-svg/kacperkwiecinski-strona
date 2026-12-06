@@ -211,3 +211,19 @@ details.cen{border:0;padding:0;margin:40px 0 0;max-width:1000px}
 
 /* O mnie: zdjęcie nie skacze przy rozwijaniu certyfikatów */
 #o-mnie .two{align-items:start}
+
+/* liczby */
+.stats{border-bottom:1px solid var(--line)}
+.stats ul{list-style:none;margin:0;padding:8px 0 64px;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;text-align:center}
+.stats b{display:block;font:400 clamp(40px,4.4vw,60px)/1 'Instrument Serif',serif;color:var(--txt)}
+.stats span{display:block;margin-top:8px;font-size:14px;color:var(--mut)}
+/* dla kogo */
+.who-g{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.who-g li{border:1px solid var(--line2);border-radius:18px;padding:26px 22px;transition:border-color .25s,background .25s}
+.who-g li:hover{border-color:var(--lime);background:rgba(204,255,0,.04)}
+.who-g h3{font:400 24px/1.15 'Instrument Serif',serif;margin:0 0 10px;transition:color .25s}
+.who-g li:hover h3{color:var(--lime)}
+.who-g p{color:var(--mut);font-size:15px}
+/* odwrócenie ryzyka */
+.rr{margin-top:16px;color:var(--mut);font-size:14px;max-width:520px}
+@media(max-width:900px){.stats ul{grid-template-columns:repeat(2,1fr);gap:28px 16px;padding-bottom:48px}.stats li:last-child{grid-column:1/-1}}
