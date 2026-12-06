@@ -53,4 +53,4 @@ f.addEventListener('submit',function(e){e.preventDefault();
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){
 if(r.ok){f.reset();fa.textContent='Dziękuję! Odezwę się w ciągu 24 godzin, by umówić bezpłatną konsultację.';fa.style.display='block';
 if(typeof gtag==='function'&&loaded)gtag('event','conversion',{send_to:AW+'/'+CONV_LABEL});
-}else throw 0}).catch(function(){fa.textContent='Nie udało się wysłać. Napisz na kwiecinski.k21@gmail.com lub zadzwoń: 531 299 123.';fa.style.display='block'})});
+}else throw 0}).catch(function(){fa.textContent='Nie udało się wysłać. Napisz do mnie na Messengerze lub na kwiecinski.k21@gmail.com.';fa.style.display='block'})});
