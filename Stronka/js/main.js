@@ -1,0 +1,46 @@
+/* Google Ads: wstaw ID konta i etykietę konwersji */
+var AW='AW-XXXXXXXXXX';
+var CONV_LABEL='ETYKIETA_KONWERSJI';
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+
+/* nawigacja: tło po przewinięciu */
+var nav=document.getElementById('nav');
+function onS(){nav.classList.toggle('sc',window.scrollY>40)}
+onS();window.addEventListener('scroll',onS,{passive:true});
+
+/* suwak przed / po */
+var rg=document.getElementById('rg'),bf=document.getElementById('bf'),ln=document.getElementById('ln');
+if(rg){rg.oninput=function(){bf.style.clipPath='polygon(0 0,'+rg.value+'% 0,'+rg.value+'% 100%,0 100%)';ln.style.left=rg.value+'%'}}
+
+/* karuzela opinii */
+var car=document.getElementById('car');
+function go(d){car.scrollBy({left:d*Math.min(car.clientWidth*.8,440),behavior:'smooth'})}
+document.getElementById('prev').onclick=function(){go(-1)};
+document.getElementById('next').onclick=function(){go(1)};
+
+/* certyfikaty */
+var md=document.getElementById('md'),ci=document.getElementById('ci');
+function om(s){ci.src=s;md.classList.add('on')}
+function cm(){md.classList.remove('on');ci.removeAttribute('src')}
+md.addEventListener('click',function(e){if(e.target!==ci)cm()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cm()});
+Array.prototype.forEach.call(document.querySelectorAll('[data-cert]'),function(b){b.addEventListener('click',function(){om(b.getAttribute('data-cert'))})});
+
+/* cookies + Consent Mode v2 */
+var cb=document.getElementById('cb'),loaded=false;
+function loadAds(){if(loaded||AW.indexOf('XXXX')>-1)return;loaded=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+AW;document.head.appendChild(s);gtag('js',new Date());gtag('config',AW)}
+function setC(v){try{localStorage.setItem('cookieConsent',v?'accepted':'rejected')}catch(e){}var s=v?'granted':'denied';gtag('consent','update',{ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s});if(v)loadAds();cb.classList.remove('on')}
+document.getElementById('yes').onclick=function(){setC(true)};
+document.getElementById('no').onclick=function(){setC(false)};
+document.getElementById('cs').onclick=function(){cb.classList.add('on')};
+var st=null;try{st=localStorage.getItem('cookieConsent')}catch(e){}
+if(st==='accepted')setC(true);else if(!st)setTimeout(function(){cb.classList.add('on')},600);
+
+/* formularz (Formspree) */
+var f=document.getElementById('f'),fa=document.getElementById('fa');
+f.addEventListener('submit',function(e){e.preventDefault();
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){
+if(r.ok){f.reset();fa.textContent='Dziękuję! Odezwę się w ciągu 24 godzin, by umówić bezpłatną konsultację.';fa.style.display='block';
+if(typeof gtag==='function'&&loaded)gtag('event','conversion',{send_to:AW+'/'+CONV_LABEL});
+}else throw 0}).catch(function(){fa.textContent='Nie udało się wysłać. Napisz na kwiecinski.k21@gmail.com lub zadzwoń: 531 299 123.';fa.style.display='block'})});
