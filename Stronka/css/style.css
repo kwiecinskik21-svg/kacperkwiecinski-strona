@@ -160,3 +160,15 @@ body{padding-bottom:70px}#cb{padding:16px 20px;bottom:70px}
 .ic a:hover,.ic a:focus-visible{opacity:1;color:var(--lime);border-color:var(--lime);background:rgba(204,255,0,.08)}
 .steps p{max-width:34ch}
 .pk-r .badge{font:600 11px Inter,sans-serif;margin-left:10px}
+
+/* kroki: podświetlenie po najechaniu */
+.steps li{transition:border-color .25s}
+.steps .k{transition:color .25s}
+.steps h3{transition:color .25s}
+.steps li:hover{border-top-color:var(--lime)}
+.steps li:hover .k,.steps li:hover h3{color:var(--lime)}
+/* kontakt: zdjęcie na całą wysokość, gradient od prawej */
+#kontakt{position:relative;overflow:hidden}
+#kontakt .two{grid-template-columns:minmax(0,640px) 1fr}#kontakt .two>div:first-child{position:relative;z-index:2}
+#kontakt .cport{position:absolute;top:0;right:0;bottom:0;width:56%;z-index:1}
+#kontakt .cport img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
