@@ -230,3 +230,5 @@ details.cen{border:0;padding:0;margin:40px 0 0;max-width:1000px}
 
 .stats a.gl{display:block;color:inherit;text-decoration:none;transition:color .2s}.stats a.gl:hover b,.stats a.gl:hover span{color:var(--lime)}
 .cbtn{display:flex;align-items:center;gap:10px}
+.cbtn{flex-wrap:wrap;column-gap:22px}
+@media(max-width:900px){.cbtn .link{flex:1 1 100%;margin-right:0!important}}
