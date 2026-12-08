@@ -237,7 +237,7 @@ details.cen{border:0;padding:0;margin:40px 0 0;max-width:1000px}
 .sp-hero .two{align-items:center}
 .sp-hero h1{font-size:clamp(46px,6.4vw,96px);line-height:.95;margin:16px 0 22px}
 .sp-hero .lead{font-size:20px;color:var(--soft);max-width:560px}
-.sp-hero img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:6px}
+.sp-hero img{width:100%;height:auto;max-width:560px;margin-left:auto;display:block;aspect-ratio:1/1;object-fit:cover;object-position:50% 40%;border-radius:6px}.sp-hero img.kacper-kwiecinski-siedzi{object-position:50% 18%}
 .sp-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .sp-list{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .sp-list li{border:1px solid var(--line2);border-radius:18px;padding:24px 22px;transition:border-color .25s}
@@ -251,4 +251,25 @@ details.cen{border:0;padding:0;margin:40px 0 0;max-width:1000px}
 .sp-price b{font:400 26px 'Instrument Serif',serif;white-space:nowrap}
 .sp-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .sp-links a{border:1px solid var(--line2);border-radius:999px;padding:10px 18px;color:var(--soft);text-decoration:none;font-size:14px}.sp-links a:hover{border-color:var(--lime);color:var(--lime)}
-@media(max-width:900px){.sp-hero{padding:110px 0 50px}.sp-hero img{aspect-ratio:1/1;object-position:50% 45%}}
+@media(max-width:900px){.sp-hero{padding:110px 0 50px}.sp-hero img{aspect-ratio:4/3;max-width:none}}
+
+/* cennik: wyraźnie klikalny */
+.cen>summary,.pk>summary{cursor:pointer}
+.cen>summary{background:rgba(204,255,0,.03);box-shadow:0 0 0 0 rgba(204,255,0,0);transition:border-color .2s,box-shadow .3s,background .2s}
+.cen>summary:hover{box-shadow:0 0 0 4px rgba(204,255,0,.12);background:rgba(204,255,0,.06)}
+.cen>summary:after,.pk>summary:after{content:"+";display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--bg);font:500 26px/1 Inter,sans-serif;flex:0 0 44px;transition:transform .25s}
+.cen[open]>summary:after,.pk[open]>summary:after{content:"–"}
+.cen>summary:hover:after,.pk>summary:hover:after{transform:scale(1.08)}
+.hint{font:500 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-style:normal;width:100%;order:4}
+.cen[open] .hint,.pk[open] .hint{display:none}
+.pk>summary:after{position:absolute;right:0;top:24px;width:34px;height:34px;font-size:22px}
+.pk .hint{margin-top:2px}
+.cen:not([open])>summary{animation:cenp 2.4s ease-in-out 1.2s 2}
+@keyframes cenp{50%{box-shadow:0 0 0 6px rgba(204,255,0,.14)}}
+@media(prefers-reduced-motion:reduce){.cen:not([open])>summary{animation:none}}
+@media(max-width:900px){.pk>summary:after{top:20px}.pk .hint{grid-column:1/-1}}
+@media(max-width:900px){.pk>summary:after{position:absolute;right:0;top:22px;width:auto;height:auto;background:none;color:var(--lime);font:300 26px Inter,sans-serif}.pk .hint{display:none}}
+@media(max-width:900px){.stats ul[style]{grid-template-columns:repeat(2,1fr)!important}}
+.stats ul[style] li:last-child{grid-column:auto}
+@media(max-width:900px){.sp-hero img{object-position:50% 62%}.sp-hero img.kacper-kwiecinski-siedzi{object-position:50% 22%}}
+@media(max-width:900px){.stats ul[style] b{font-size:34px}}
