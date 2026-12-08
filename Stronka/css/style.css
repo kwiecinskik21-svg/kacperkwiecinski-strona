@@ -273,3 +273,6 @@ details.cen{border:0;padding:0;margin:40px 0 0;max-width:1000px}
 .stats ul[style] li:last-child{grid-column:auto}
 @media(max-width:900px){.sp-hero img{object-position:50% 62%}.sp-hero img.kacper-kwiecinski-siedzi{object-position:50% 22%}}
 @media(max-width:900px){.stats ul[style] b{font-size:34px}}
+.sp-list[style]{grid-template-columns:repeat(var(--n),1fr)}
+@media(max-width:1100px){.sp-list[style]{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.sp-list[style]{grid-template-columns:1fr}}
