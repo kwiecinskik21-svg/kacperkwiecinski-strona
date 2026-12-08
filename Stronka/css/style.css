@@ -298,3 +298,5 @@ details.cen{border:0;padding:0;margin:40px 0 0;max-width:1000px}
 .sp-hero .sp-ph img.kacper-kwiecinski-siedzi{object-position:50% 22%}
 .sp-hero .w{margin-top:-28px}.sp-txt{max-width:none}
 .cupcake{margin-top:40px}}
+.car article.txt:before{content:"“";flex:0 0 190px;display:flex;align-items:center;justify-content:center;font:400 180px/1 'Instrument Serif',serif;color:var(--lime);background:radial-gradient(circle at 50% 60%,rgba(204,255,0,.08),transparent 60%),var(--bg);padding-top:40px}
+.car article.txt:before{box-sizing:border-box;height:190px;padding-top:70px}
