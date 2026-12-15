@@ -372,3 +372,11 @@ body.menu-open .mob{display:none}
 .cta-row .btn{flex:1 1 100%}
 }
 .hero .w{width:100%}.hero .w>*{max-width:680px}
+.pc-rules summary{font:600 16px Inter,sans-serif;color:var(--txt);letter-spacing:0;-webkit-font-smoothing:antialiased;align-items:center}
+@media(max-width:900px){.hero .ph{top:64px;height:60%}}
+@media(max-width:900px){
+.hero{display:block;min-height:0;padding-top:64px}
+.hero .ph{position:relative;top:auto;right:auto;width:100%;height:58vh;max-height:520px}
+.hero .ph img{object-position:50% 12%;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
+.hero .w{margin-top:-90px;padding-top:0}
+}
