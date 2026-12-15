@@ -353,3 +353,22 @@ body.menu-open .mob{display:none}
 @media(max-width:900px){.pcards{grid-template-columns:1fr}.pcard.hl{order:-1}}
 .pc-n{flex-direction:column;align-items:flex-start;gap:10px}
 .pl{max-width:none}
+/* etap 5: CTA w nawigacji + dolny pasek */
+.nav .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--lime);border-radius:999px;color:var(--lime);font-weight:600}
+.nav .cta:hover{background:var(--lime);color:var(--bg)}
+.cta-s{display:none}
+.cta-note{margin-top:16px;font-size:15px;color:var(--soft)}
+.hero .lead{text-shadow:0 1px 12px rgba(0,0,0,.6)}
+@media(max-width:900px){
+.nav nav{display:block}
+.nav .cta{min-height:44px;padding:0 16px;font-size:15px}
+.cta-l{display:none}.cta-s{display:inline}
+.nav nav ul{gap:0}
+.mob{transform:translateY(110%);transition:transform .3s ease;gap:8px}
+.mob.on{transform:none}
+.mob a{flex:none}.mob .b1{flex:1;min-height:48px;font-size:15px;padding:0 10px}
+.mob .ic{width:48px;height:48px;min-height:48px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line2);border-radius:50%;color:var(--txt);padding:0}
+.mob .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cta-row .btn{flex:1 1 100%}
+}
+.hero .w{width:100%}.hero .w>*{max-width:680px}
