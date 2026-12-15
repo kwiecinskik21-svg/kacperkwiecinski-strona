@@ -333,3 +333,21 @@ body.menu-open .mob{display:none}
 }
 .mob a,.btn{text-align:center}
 .mob a{padding:0 12px;line-height:1.2}
+/* cennik: karty pakietów */
+.pc-h{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);font-family:Inter,sans-serif;font-weight:600;margin:34px 0 16px}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{border:1px solid var(--line2);border-radius:18px;padding:26px 24px;background:var(--bg2);display:flex;flex-direction:column}
+.pcard.hl{border:2px solid var(--lime);box-shadow:0 0 0 6px rgba(204,255,0,.06)}
+.pc-n{font-family:'Instrument Serif',serif;font-size:30px;line-height:1;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pc-tag{font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:4px 9px}
+.pc-tag.lime{background:var(--lime);border-color:var(--lime);color:var(--bg)}
+.pc-pt{margin-top:18px;font-size:16px;color:var(--soft)}.pc-pt b{font-size:34px;color:var(--txt);font-weight:700;letter-spacing:-.01em}
+.pcard.hl .pc-pt b{color:var(--lime)}
+.pc-tot{font-size:15px;color:var(--soft);margin-top:4px}
+.pcard ul{list-style:none;padding:0;margin:18px 0 16px;font-size:15px;line-height:1.45;color:var(--txt)}
+.pcard li{padding-left:22px;position:relative;margin-bottom:8px}.pcard li:before{content:"✓";position:absolute;left:0;color:var(--lime)}
+.pc-for{margin-top:auto;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+.pc-more{margin-top:16px;font-size:15px;color:var(--soft)}.pc-more b{color:var(--txt)}
+.pc-rules{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.pc-rules summary{cursor:pointer;font-weight:600;font-size:15px}.pc-rules ul{margin:12px 0 0;padding-left:18px;font-size:15px;color:var(--soft);line-height:1.6}
+@media(max-width:900px){.pcards{grid-template-columns:1fr}.pcard.hl{order:-1}}
