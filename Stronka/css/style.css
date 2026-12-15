@@ -351,3 +351,5 @@ body.menu-open .mob{display:none}
 .pc-rules{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
 .pc-rules summary{cursor:pointer;font-weight:600;font-size:15px}.pc-rules ul{margin:12px 0 0;padding-left:18px;font-size:15px;color:var(--soft);line-height:1.6}
 @media(max-width:900px){.pcards{grid-template-columns:1fr}.pcard.hl{order:-1}}
+.pc-n{flex-direction:column;align-items:flex-start;gap:10px}
+.pl{max-width:none}
