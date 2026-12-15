@@ -331,3 +331,5 @@ body.menu-open{overflow:hidden}
 .nav .mp-sub a:hover{color:var(--lime);border-color:var(--lime)}
 body.menu-open .mob{display:none}
 }
+.mob a,.btn{text-align:center}
+.mob a{padding:0 12px;line-height:1.2}
