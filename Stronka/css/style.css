@@ -556,3 +556,30 @@ body.menu-open .mob{display:none}
 footer .w>div{flex:1 1 0;min-width:0;padding-left:24px;border-left:1px solid var(--line2);line-height:1.9}
 footer .w>div:first-child{padding-left:0;border-left:0}
 @media(max-width:700px){footer .w{flex-direction:column;gap:0}footer .w>div{padding:18px 0;border-left:0;border-top:1px solid var(--line2)}footer .w>div:first-child{padding-top:0;border-top:0}footer{padding-bottom:110px}}
+/* Historia redukcji */
+.story{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--line2)}
+.story li{position:relative;padding:0 0 22px}
+.story li:before{content:"";position:absolute;left:-27px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--line2)}
+.story li.story-end:before{background:var(--lime);border-color:var(--lime)}
+.story-l{display:block;font-size:13px;font-weight:600;color:var(--lime);margin-bottom:4px}
+.story p{margin:0;color:var(--soft);max-width:50ch;line-height:1.65}
+.story-end p{font:400 26px/1.2 'Instrument Serif',serif;color:var(--txt)}
+.ab-story{margin-top:14px;font-size:15px;color:var(--mut)}
+/* === Odświeżenie: spójne karty na wszystkich stronach === */
+.car article,.cmp,.pcard{border-radius:14px}
+.sp-list li{background:var(--bg2);border-radius:14px;padding:28px 26px}
+.sp-list h3{font-size:26px;margin-bottom:10px}
+.sp-list p{line-height:1.6}
+.sp-qs{columns:2 340px;column-gap:16px;margin-top:32px}
+.sp-qs .sp-q{break-inside:avoid;max-width:none;margin:0 0 16px;padding:24px 26px;background:var(--bg2);border:1px solid var(--line2);border-left:2px solid var(--lime);border-radius:14px}
+.sp-qs .sp-q p{font-size:21px;line-height:1.4}
+.sp-price{background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:6px 26px}
+.sp-price li:last-child{border-bottom:0}
+/* Cele dotykowe min. 24 px */
+.nav nav a:not(.cta){display:inline-block;padding:12px 0}
+a.link{display:inline-block;padding:4px 0}
+footer a,footer button{display:inline-block;padding:4px 0}
+footer .w>div{line-height:1.6}
+.chk input{width:20px;height:20px;flex:0 0 20px}
+.cta-note a.link,.ab-story a.link,p a.link{display:inline;padding:0}
+p>a.link:only-child{display:inline-block;padding:6px 0}
