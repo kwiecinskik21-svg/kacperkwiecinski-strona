@@ -391,6 +391,7 @@ body.menu-open .mob{display:none}
 html{scroll-snap-type:y mandatory;scroll-padding-top:0}
 main>section{scroll-snap-align:start}
 main>section:not(.hero){min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:104px 0 64px!important}
+main>section:not(.hero)>.w{width:100%}
 .hero{min-height:100vh}
 .fakty .manifest{padding-top:0;padding-bottom:72px}
 footer{scroll-snap-align:end}
@@ -445,3 +446,29 @@ footer{scroll-snap-align:end}
 .anim #dla-kogo.in .who-g li:nth-child(2){transition-delay:.35s}.anim #dla-kogo.in .who-g li:nth-child(3){transition-delay:.45s}.anim #dla-kogo.in .who-g li:nth-child(4){transition-delay:.55s}.anim #dla-kogo.in .who-g li:nth-child(5){transition-delay:.65s}
 .anim #dla-kogo.in .who-g li:nth-child(1){transition-delay:.25s}
 @media(max-width:900px){.who-wrap{grid-template-columns:1fr;gap:28px}.who-wrap .who-g li{grid-template-columns:1fr;gap:8px;padding:20px 0}.who-wrap .who-g h3{font-size:24px}}
+/* FAQ: nagłówek + lista */
+.w.faq{max-width:none}
+.faq-h p{color:var(--mut);margin:20px 0 0;max-width:34ch}
+@media(min-width:901px){.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start}.faq-h h2{margin:0}}
+/* Ekrany desktop: opinie i kontakt mieszczą się na ekranie */
+@media(min-width:1000px) and (min-height:640px){
+#efekty .car{margin-top:32px}
+#efekty .car img{height:150px}
+#efekty .car .b{padding:22px;gap:14px}
+#efekty .car blockquote{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+#efekty .car blockquote.full{display:block;-webkit-line-clamp:unset}
+.more{background:none;border:0;padding:0;margin-top:8px;color:var(--txt);font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.contact h2{font-size:clamp(48px,5vw,76px)}
+.contact .lead{margin:16px 0 0}
+#kontakt form{grid-template-columns:1fr 1fr;gap:16px 18px;max-width:600px;margin-top:28px}
+#kontakt form>*{grid-column:1/-1}
+#kontakt form>label:nth-of-type(-n+4){grid-column:auto}
+#kontakt .direct{margin-top:28px;padding-top:20px;max-width:600px}
+#kontakt .cport{width:44%}
+}
+@media(min-width:1000px) and (min-height:640px){
+#efekty .car article.txt:before{flex-basis:110px;height:110px;padding-top:44px;font-size:130px}
+#efekty .car img{height:110px}
+#efekty .car blockquote{-webkit-line-clamp:5}
+#efekty h2{font-size:clamp(40px,4.4vw,64px)}
+}
