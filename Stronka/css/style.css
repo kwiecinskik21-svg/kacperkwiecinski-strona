@@ -499,3 +499,15 @@ body.menu-open .mob{display:none}
 .sp-ba figcaption{margin-top:10px;font-size:14px;color:var(--mut)}
 .sp-ba-t p{color:var(--soft);margin:0 0 14px;max-width:46ch}
 @media(max-width:900px){.sp-ba{grid-template-columns:1fr 1fr;gap:12px}.sp-ba-t{grid-column:1/-1;margin-top:8px}}
+/* Reakcja przycisków: wciśnięcie, wysyłanie, wysłano */
+.btn{transition:background .2s,color .2s,border-color .2s,transform 80ms cubic-bezier(.2,.8,.2,1)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.link:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.btn[aria-busy="true"]{cursor:progress;opacity:1}
+.btn[aria-busy="true"]:before{content:"";width:16px;height:16px;margin-right:10px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:kkSpin .7s linear infinite}
+.btn.ok{background:var(--forest);border-color:var(--lime);color:var(--lime)}
+@keyframes kkSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none}.btn[aria-busy="true"]:before{animation:kkSpin 2s linear infinite}}
+.sp-hero .sp-ph:after{content:"";position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(180deg,var(--bg) 0,transparent 100%);pointer-events:none;z-index:1}
+.sp-hero .sp-ph img.ph-sylw{object-position:50% 25%}
+@media(max-width:900px){.sp-hero .sp-ph:after{height:56px}.sp-hero .sp-ph img.ph-sylw{object-position:50% 0%}}

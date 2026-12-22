@@ -49,11 +49,11 @@ if(st==='accepted')setC(true);else if(!st)setTimeout(function(){cb.classList.add
 
 /* formularz (Formspree) */
 var f=document.getElementById('f'),fa=document.getElementById('fa');
-f.addEventListener('submit',function(e){e.preventDefault();
+f.addEventListener('submit',function(e){e.preventDefault();var sb=f.querySelector('button[type=submit]');if(sb.getAttribute('aria-busy')==='true')return;var lbl=sb.textContent;sb.style.minWidth=sb.offsetWidth+'px';sb.setAttribute('aria-busy','true');sb.textContent='Wysyłanie…';fa.style.display='none';function done(t,ok){sb.removeAttribute('aria-busy');sb.textContent=t;if(ok){sb.classList.add('ok');setTimeout(function(){sb.classList.remove('ok');sb.textContent=lbl},2500)}}
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){
-if(r.ok){f.reset();fa.textContent='Dziękuję! Odezwę się w ciągu 24 godzin, by umówić bezpłatną konsultację.';fa.style.display='block';
+if(r.ok){f.reset();done('Wysłano ✓',1);fa.textContent='Dziękuję! Odezwę się w ciągu 24 godzin, żeby umówić trening próbny.';fa.style.display='block';
 dataLayer.push({event:'formularz_wyslany'});
-}else throw 0}).catch(function(){fa.textContent='Nie udało się wysłać. Napisz do mnie na Messengerze lub na kwiecinski.k21@gmail.com.';fa.style.display='block'})});
+}else throw 0}).catch(function(){done(lbl);fa.textContent='Nie udało się wysłać. Twoje dane zostały w formularzu. Napisz do mnie na Messengerze lub na kwiecinski.k21@gmail.com.';fa.style.display='block'})});
 
 /* mobile: zwijany cennik i certyfikaty */
 (function(){var mq=window.matchMedia('(max-width:900px)');
