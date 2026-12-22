@@ -583,3 +583,13 @@ footer .w>div{line-height:1.6}
 .chk input{width:20px;height:20px;flex:0 0 20px}
 .cta-note a.link,.ab-story a.link,p a.link{display:inline;padding:0}
 p>a.link:only-child{display:inline-block;padding:6px 0}
+/* Hook do historii redukcji */
+.hook{display:block;margin-top:14px;padding:18px 22px;border:1px solid var(--line2);border-left:3px solid var(--lime);border-radius:14px;background:var(--bg2);text-decoration:none;color:var(--txt);transition:border-color .2s,background .2s}
+.hook b{display:block;font:400 clamp(28px,3vw,36px)/1.1 'Instrument Serif',serif;color:var(--lime)}
+.hook span{display:block;margin-top:6px;font-size:15px;font-weight:600;color:var(--soft)}
+.hook:hover{border-color:var(--lime);background:rgba(204,255,0,.05)}
+.hook:hover span{color:var(--lime)}
+.hook:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+#historia{scroll-margin-top:80px}
+.op-img{padding-top:0;overflow:hidden}
+.op-img img{display:block;width:calc(100% + 48px);max-width:none;margin:0 -24px 18px;height:220px;object-fit:cover;object-position:50% 30%}
