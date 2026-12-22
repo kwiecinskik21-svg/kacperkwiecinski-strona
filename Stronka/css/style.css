@@ -429,7 +429,6 @@ body.menu-open .mob{display:none}
 .anim #dla-kogo.in .who-g li:nth-child(1){transition-delay:.25s}
 @media(max-width:900px){.who-wrap{grid-template-columns:1fr;gap:28px}.who-wrap .who-g li{grid-template-columns:1fr;gap:8px;padding:20px 0}.who-wrap .who-g h3{font-size:24px}}
 /* FAQ: nagłówek + lista */
-.w.faq{max-width:none}
 .faq-h p{color:var(--mut);margin:20px 0 0;max-width:34ch}
 @media(min-width:901px){.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start}.faq-h h2{margin:0}}
 /* Ekrany desktop: opinie i kontakt mieszczą się na ekranie */
@@ -477,3 +476,11 @@ body.menu-open .mob{display:none}
 @media(max-width:900px){.tl:before{display:none}.tl li:not(:last-child):after{content:"";position:absolute;left:-40px;top:40px;bottom:-30px;width:1px;background:var(--line2)}.of-main img{aspect-ratio:16/10}}
 .of-b .btn{white-space:nowrap}
 @media(min-width:901px) and (max-width:1200px){.of-main{grid-template-columns:1fr}.of-main img{min-height:0;aspect-ratio:16/10;height:auto}.of-b{padding:26px 28px 30px}}
+@media(min-width:901px){.faq-l details:first-of-type{margin-top:8px}.faq-h{position:sticky;top:110px}}
+.faq-l summary{font-size:clamp(22px,2vw,28px);line-height:1.2;align-items:center;transition:color .2s}
+.faq-l summary:hover{color:var(--lime)}
+.faq-l summary:focus-visible{outline:2px solid var(--lime);outline-offset:6px;border-radius:4px}
+.faq-l details{padding:24px 0}
+.faq-l details p{max-width:60ch;margin:14px 0 4px;line-height:1.65}
+.faq-h p{font-size:16px;line-height:1.6}
+.w.faq{max-width:1200px}
