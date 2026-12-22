@@ -435,3 +435,45 @@ body.menu-open .mob{display:none}
 /* Ekrany desktop: opinie i kontakt mieszczą się na ekranie */
 
 
+/* === Oferta: główna usługa + dwie dodatkowe === */
+.of{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:20px;margin-top:48px}
+.of article{background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+.of h3{font:400 clamp(28px,2.6vw,38px)/1.08 'Instrument Serif',serif;margin:0 0 12px}
+.of p{color:var(--mut);margin:0 0 22px;max-width:46ch}
+.of-main{grid-row:1/3;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.of-main img{width:100%;height:100%;min-height:360px;object-fit:cover;object-position:50% 30%}
+.of-b{padding:36px 32px;display:flex;flex-direction:column;justify-content:flex-end}
+.of-b .btn{align-self:flex-start}
+.of-side{padding:30px 30px 28px;display:flex;flex-direction:column}
+.of-side .link{margin-top:auto}
+@media(max-width:900px){.of{grid-template-columns:1fr;gap:14px;margin-top:32px}.of-main{grid-row:auto;grid-template-columns:1fr}.of-main img{min-height:0;aspect-ratio:16/11;height:auto;object-position:50% 25%}.of-b{padding:24px 22px 26px}.of-b .btn{align-self:stretch}.of-side{padding:24px 22px}.of p{margin-bottom:16px}}
+/* === Pomogę Ci, jeśli: 4 sytuacje === */
+.fit{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+.fit li{border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.fit li>a,.fit li>div{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:30px 26px 28px;color:inherit;text-decoration:none}
+.fit h3{font:400 26px/1.12 'Instrument Serif',serif;margin:0 0 12px}
+.fit p{color:var(--mut);font-size:15px;line-height:1.6;margin:0 0 18px}
+.fit-l{margin-top:auto;font-weight:600;font-size:15px}
+.fit li>a{transition:background .2s}
+.fit li>a:hover{background:rgba(204,255,0,.04)}
+.fit li>a:hover h3,.fit li>a:hover .fit-l{color:var(--lime)}
+.fit li>a:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+@media(max-width:1100px){.fit{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.fit{grid-template-columns:1fr;margin-top:28px}.fit li>a,.fit li>div{padding:22px 4px 22px 18px}.fit h3{font-size:24px;margin-bottom:8px}.fit p{margin-bottom:10px}}
+/* === Jak zacząć: oś czasu === */
+.tl{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
+.tl:before{content:"";position:absolute;left:22px;right:calc(33.33% - 22px);top:22px;height:1px;background:var(--line2)}
+.tl li{position:relative}
+.tl-n{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--bg);font:400 22px/1 'Instrument Serif',serif;color:var(--soft)}
+.tl .on .tl-n{background:var(--lime);border-color:var(--lime);color:var(--bg)}
+.tl h3{font:400 28px/1.1 'Instrument Serif',serif;margin:22px 0 10px}
+.tl .on h3{color:var(--lime)}
+.tl p{color:var(--mut);margin:0;max-width:34ch}
+.tl-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:48px}
+.tl-cta span{color:var(--mut);font-size:14px}
+@media(max-width:900px){.tl{grid-template-columns:1fr;gap:28px;margin-top:32px;padding-left:62px}.tl:before{left:22px;right:auto;top:22px;bottom:22px;width:1px;height:auto}.tl-n{position:absolute;left:-62px;top:-6px}.tl h3{font-size:24px;margin:0 0 8px}.tl-cta{margin-top:32px}.tl-cta .btn{flex:1 1 100%}.tl-cta span{width:100%;text-align:center}}
+#dla-kogo,#jak-zaczac{padding-top:0}
+.tl:before{right:calc((100% - 80px)/3 - 22px)}
+@media(max-width:900px){.tl:before{display:none}.tl li:not(:last-child):after{content:"";position:absolute;left:-40px;top:40px;bottom:-30px;width:1px;background:var(--line2)}.of-main img{aspect-ratio:16/10}}
+.of-b .btn{white-space:nowrap}
+@media(min-width:901px) and (max-width:1200px){.of-main{grid-template-columns:1fr}.of-main img{min-height:0;aspect-ratio:16/10;height:auto}.of-b{padding:26px 28px 30px}}
