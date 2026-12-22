@@ -1,3 +1,7 @@
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-400.woff) format("woff")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-500.woff) format("woff")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-600.woff) format("woff")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-400.woff) format("woff")}
 :root{--bg:#080B09;--bg2:#0E1511;--line:#1B2620;--line2:#2A3A31;--txt:#EEF3EE;--mut:#9AA8A0;--soft:#C9D3CC;--lime:#CCFF00;--forest:#14301F}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
