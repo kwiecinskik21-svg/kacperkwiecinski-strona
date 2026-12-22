@@ -550,3 +550,9 @@ body.menu-open .mob{display:none}
 @media(prefers-reduced-motion:reduce){.gal-i img{transition:none}.gal-i:hover img{transform:none}}
 .ops{display:block;columns:3 280px;column-gap:16px}
 .op{break-inside:avoid;margin:0 0 16px}
+/* Telefon: „Umów” tylko w dolnym pasku */
+@media(max-width:900px){.nav .cta{display:none!important}}
+/* Stopka: grupy rozdzielone kreską */
+footer .w>div{flex:1 1 0;min-width:0;padding-left:24px;border-left:1px solid var(--line2);line-height:1.9}
+footer .w>div:first-child{padding-left:0;border-left:0}
+@media(max-width:700px){footer .w{flex-direction:column;gap:0}footer .w>div{padding:18px 0;border-left:0;border-top:1px solid var(--line2)}footer .w>div:first-child{padding-top:0;border-top:0}footer{padding-bottom:110px}}
