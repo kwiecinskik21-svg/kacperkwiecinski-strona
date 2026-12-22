@@ -386,25 +386,7 @@ body.menu-open .mob{display:none}
 }
 .hero h1 .eyebrow{display:block;font-family:Inter,sans-serif;font-size:13px;line-height:1.4;letter-spacing:.18em;font-weight:500;margin-bottom:18px}
 .hero h1 .h1t{display:block}
-/* === Prezentacja: pełne ekrany (desktop) === */
-@media(min-width:1000px) and (min-height:640px){
-html{scroll-snap-type:y mandatory;scroll-padding-top:0}
-main>section{scroll-snap-align:start}
-main>section:not(.hero){min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:104px 0 64px!important}
-main>section:not(.hero)>.w{width:100%}
-.hero{min-height:100vh}
-.fakty .manifest{padding-top:0;padding-bottom:72px}
-footer{scroll-snap-align:end}
-.dots{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:6px}
-.dots a{display:flex;align-items:center;justify-content:flex-end;gap:12px;height:22px;color:var(--mut);font-size:13px;text-decoration:none}
-.dots a span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;white-space:nowrap}
-.dots a i{display:block;width:2px;height:14px;background:var(--line2);border-radius:2px;transition:height .35s cubic-bezier(.2,.7,.2,1),background .35s}
-.dots a:hover span,.dots a:focus-visible span,.dots a[aria-current] span{opacity:1;transform:none}
-.dots a[aria-current]{color:var(--txt)}
-.dots a[aria-current] i{height:22px;background:var(--lime)}
-.dots a:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:4px}
-}
-@media(max-width:999px),(max-height:639px){.dots{display:none}}
+
 /* === Animacje (tylko gdy html.anim; bez JS i przy „ogranicz ruch” wszystko widoczne) === */
 .anim .hero .ph img{filter:brightness(.08);transform:scale(1.07);transition:filter 2.4s cubic-bezier(.3,.6,.2,1),transform 2.8s cubic-bezier(.2,.7,.2,1)}
 .anim.lit .hero .ph img{filter:none;transform:none}
@@ -451,24 +433,5 @@ footer{scroll-snap-align:end}
 .faq-h p{color:var(--mut);margin:20px 0 0;max-width:34ch}
 @media(min-width:901px){.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start}.faq-h h2{margin:0}}
 /* Ekrany desktop: opinie i kontakt mieszczą się na ekranie */
-@media(min-width:1000px) and (min-height:640px){
-#efekty .car{margin-top:32px}
-#efekty .car img{height:150px}
-#efekty .car .b{padding:22px;gap:14px}
-#efekty .car blockquote{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
-#efekty .car blockquote.full{display:block;-webkit-line-clamp:unset}
-.more{background:none;border:0;padding:0;margin-top:8px;color:var(--txt);font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.contact h2{font-size:clamp(48px,5vw,76px)}
-.contact .lead{margin:16px 0 0}
-#kontakt form{grid-template-columns:1fr 1fr;gap:16px 18px;max-width:600px;margin-top:28px}
-#kontakt form>*{grid-column:1/-1}
-#kontakt form>label:nth-of-type(-n+4){grid-column:auto}
-#kontakt .direct{margin-top:28px;padding-top:20px;max-width:600px}
-#kontakt .cport{width:44%}
-}
-@media(min-width:1000px) and (min-height:640px){
-#efekty .car article.txt:before{flex-basis:110px;height:110px;padding-top:44px;font-size:130px}
-#efekty .car img{height:110px}
-#efekty .car blockquote{-webkit-line-clamp:5}
-#efekty h2{font-size:clamp(40px,4.4vw,64px)}
-}
+
+

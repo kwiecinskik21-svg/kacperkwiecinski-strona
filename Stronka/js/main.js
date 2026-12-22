@@ -85,12 +85,6 @@ if(d.fonts&&d.fonts.ready){d.fonts.ready.then(function(){requestAnimationFrame(l
 if(!('IntersectionObserver' in window)){secs.forEach(function(s){s.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.12});
 secs.forEach(function(s){if(!s.classList.contains('hero'))io.observe(s)});
-var nav=d.createElement('nav');nav.className='dots';nav.setAttribute('aria-label','Ekrany strony');
-secs.forEach(function(s){var a=d.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+s.getAttribute('data-l')+'</span><i></i>';nav.appendChild(a)});
-d.body.appendChild(nav);var links=[].slice.call(nav.children);
-var cur=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=secs.indexOf(e.target);links.forEach(function(a,k){if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}})},{rootMargin:'-45% 0px -45% 0px',threshold:0});
-secs.forEach(function(s){cur.observe(s)});
+
 })();
-/* opinie: przycisk „Czytaj całość” przy skróconych */
-(function(){var mq=window.matchMedia('(min-width:1000px) and (min-height:640px)');if(!mq.matches)return;
-[].forEach.call(document.querySelectorAll('#efekty blockquote'),function(q){if(q.scrollHeight>q.clientHeight+2){var b=document.createElement('button');b.type='button';b.className='more';b.textContent='Czytaj całość';b.setAttribute('aria-expanded','false');b.onclick=function(){var o=q.classList.toggle('full');b.textContent=o?'Zwiń':'Czytaj całość';b.setAttribute('aria-expanded',o)};q.insertAdjacentElement('afterend',b)}})})();
+
