@@ -593,3 +593,14 @@ p>a.link:only-child{display:inline-block;padding:6px 0}
 #historia{scroll-margin-top:80px}
 .op-img{padding-top:0;overflow:hidden}
 .op-img img{display:block;width:calc(100% + 48px);max-width:none;margin:0 -24px 18px;height:220px;object-fit:cover;object-position:50% 30%}
+/* Historia redukcji: oś z wagą */
+.rd{align-items:start}
+@media(min-width:901px){.rd-cmp{position:sticky;top:96px}}
+.story li{padding-bottom:30px}
+.story-w{display:block;font:400 34px/1 'Instrument Serif',serif;color:var(--txt);margin-bottom:4px}
+.story-rules{margin:12px 0 14px;padding:14px 18px;list-style:none;border:1px solid var(--line2);border-radius:12px;background:var(--bg2)}
+.story-rules li{padding:4px 0 4px 18px;position:relative;color:var(--soft);font-size:15px}
+.story-rules li:before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--lime);border:0}
+.story p+p{margin-top:12px}
+.story-sub{font:inherit!important;font-size:16px!important;color:var(--mut)!important;margin-top:12px}
+.cmp-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;background:rgba(8,11,9,.8);color:var(--txt);font-size:12px;padding:4px 12px;border-radius:99px;pointer-events:none}
