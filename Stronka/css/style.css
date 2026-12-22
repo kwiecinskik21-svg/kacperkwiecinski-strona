@@ -604,3 +604,4 @@ p>a.link:only-child{display:inline-block;padding:6px 0}
 .story p+p{margin-top:12px}
 .story-sub{font:inherit!important;font-size:16px!important;color:var(--mut)!important;margin-top:12px}
 .cmp-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;background:rgba(8,11,9,.8);color:var(--txt);font-size:12px;padding:4px 12px;border-radius:99px;pointer-events:none}
+.story-note{font-size:13px!important;color:var(--mut)!important;font-style:italic;margin-top:8px!important}
