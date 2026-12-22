@@ -509,5 +509,44 @@ body.menu-open .mob{display:none}
 @keyframes kkSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.btn:active{transform:none}.btn[aria-busy="true"]:before{animation:kkSpin 2s linear infinite}}
 .sp-hero .sp-ph:after{content:"";position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(180deg,var(--bg) 0,transparent 100%);pointer-events:none;z-index:1}
-.sp-hero .sp-ph img.ph-sylw{object-position:50% 25%}
-@media(max-width:900px){.sp-hero .sp-ph:after{height:56px}.sp-hero .sp-ph img.ph-sylw{object-position:50% 0%}}
+.sp-hero .sp-ph img.ph-sylw{object-position:50% 30%}
+@media(max-width:900px){.sp-hero .sp-ph:after{height:56px}.sp-hero .sp-ph img.ph-sylw{object-position:50% 26%}}
+/* === Budowa sylwetki: koszt, redukcja, galeria, opinie === */
+.pz{margin-top:40px;border:1px solid var(--line2);border-radius:18px;background:var(--bg2);overflow:hidden}
+.pz-top{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;padding:34px 34px 30px;border-bottom:1px solid var(--line2);background:radial-gradient(120% 140% at 0% 0%,rgba(204,255,0,.08),transparent 55%)}
+.pz-l{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.pz-r{display:block;font:400 clamp(44px,5vw,68px)/1 'Instrument Serif',serif;color:var(--lime);white-space:nowrap}
+.pz-top p{color:var(--soft);margin:0;max-width:52ch}
+.pz-f{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.pz-f li{padding:28px 30px;display:flex;flex-direction:column}
+.pz-f li+li{border-left:1px solid var(--line2)}
+.pz-f h3{font:400 28px/1.1 'Instrument Serif',serif;margin:0 0 10px}
+.pz-f p{color:var(--mut);margin:0 0 18px}
+.pz-b{margin-top:auto!important;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)!important}
+.pz-b span{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.pz-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:22px 30px;border-top:1px solid var(--line2)}
+.rd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;margin-top:40px}
+.rd-cmp{border-radius:14px;aspect-ratio:4/5}
+.rd-t p{color:var(--soft);max-width:48ch;margin:0 0 14px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.gal-i{display:block;border-radius:14px;overflow:hidden;background:#111;aspect-ratio:2/3}
+.gal-i img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.gal-i:hover img{transform:scale(1.03)}
+.gal-i:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:36px}
+.op{margin:0;padding:24px 24px 22px;border:1px solid var(--line2);border-radius:14px;background:var(--bg2);display:flex;flex-direction:column}
+.op .st{color:var(--lime);letter-spacing:2px;font-size:14px}
+.op blockquote{margin:12px 0 18px;color:var(--soft);font-size:16px;line-height:1.6}
+.op figcaption{margin-top:auto;font-size:14px;color:var(--mut)}
+.op figcaption b{color:var(--txt);font-weight:600}
+.lb{padding:0;border:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+.lb::backdrop{background:rgba(4,6,5,.92)}
+.lb[open]{display:flex;align-items:center;justify-content:center}
+.lb img{max-width:min(92vw,900px);max-height:88vh;border-radius:10px;object-fit:contain}
+.lb button{position:absolute;background:rgba(14,21,17,.8);color:var(--txt);border:1px solid var(--line2);border-radius:50%;width:48px;height:48px;font-size:22px;cursor:pointer}
+.lb button:hover{border-color:var(--lime);color:var(--lime)}
+.lb-x{top:18px;right:18px}.lb-p{left:18px;top:50%;transform:translateY(-50%)}.lb-n{right:18px;top:50%;transform:translateY(-50%)}
+@media(max-width:900px){.pz-top{grid-template-columns:1fr;gap:14px;padding:26px 22px}.pz-f{grid-template-columns:1fr}.pz-f li{padding:22px}.pz-f li+li{border-left:0;border-top:1px solid var(--line2)}.pz-cta{padding:20px 22px}.pz-cta .btn{flex:1 1 100%}.rd{grid-template-columns:1fr;gap:22px;margin-top:28px}.gal{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}.ops{margin-top:24px}}
+@media(prefers-reduced-motion:reduce){.gal-i img{transition:none}.gal-i:hover img{transform:none}}
+.ops{display:block;columns:3 280px;column-gap:16px}
+.op{break-inside:avoid;margin:0 0 16px}
