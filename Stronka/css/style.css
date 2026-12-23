@@ -605,9 +605,3 @@ p>a.link:only-child{display:inline-block;padding:6px 0}
 .story-sub{font:inherit!important;font-size:16px!important;color:var(--mut)!important;margin-top:12px}
 .cmp-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;background:rgba(8,11,9,.8);color:var(--txt);font-size:12px;padding:4px 12px;border-radius:99px;pointer-events:none}
 .story-note{font-size:13px!important;color:var(--mut)!important;font-style:italic;margin-top:8px!important}
-/* Zdjęcia z sesji: oferta i galeria */
-.of-side{padding-top:0;overflow:hidden}
-.of-side .of-img{display:block;width:calc(100% + 60px);max-width:none;margin:0 -30px 22px;height:200px;object-fit:cover}
-@media(max-width:900px){.of-side .of-img{width:calc(100% + 44px);margin:0 -22px 18px;height:220px}}
-#sala .gal{margin-top:36px}
-.sp-hero .sp-ph img.ph-sesja{object-fit:cover}

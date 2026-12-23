@@ -88,16 +88,3 @@ secs.forEach(function(s){if(!s.classList.contains('hero'))io.observe(s)});
 
 })();
 
-
-/* galeria „Na sali” w powiększeniu */
-(function(){var d=document;var lb=d.getElementById('lb'),items=[].slice.call(d.querySelectorAll('.gal-i'));if(!lb||!items.length||!lb.showModal)return;
-var im=lb.querySelector('img'),i=0;
-function show(k){i=(k+items.length)%items.length;var a=items[i];im.src=a.href;im.alt=a.querySelector('img').alt}
-items.forEach(function(a,k){a.addEventListener('click',function(e){e.preventDefault();show(k);lb.showModal()})});
-lb.querySelector('.lb-x').onclick=function(){lb.close()};
-lb.querySelector('.lb-p').onclick=function(){show(i-1)};
-lb.querySelector('.lb-n').onclick=function(){show(i+1)};
-lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
-lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
-lb.addEventListener('close',function(){items[i].focus()});
-})();
