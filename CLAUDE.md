@@ -18,7 +18,7 @@ Strona trenera personalnego Kacpra Kwiecińskiego (Kraków, WellFitness Galeria 
 
 ## Treść – twarde zasady
 - Główna oferta: **„Umów trening próbny za 0 zł”** (nie „bezpłatna konsultacja”). Konsultacja online bez ceny.
-- Cennik: Start 4×100 zł = 400 zł (tylko raz), Regularny 8×120 = 960 zł, Intensywny 12×110 = 1320 zł, 16 tr. 1680 zł na zapytanie, pojedynczy 150 zł, w parze 200 zł, medyczny 180 zł, online 300 zł/mies., dieta 300 zł. Pakiety ważne 6 mies., odwołanie 24 h.
+- Cennik: Start 4×100 zł = 400 zł (tylko raz), Regularny 8×120 = 960 zł, Intensywny 12×110 = 1320 zł, 16 tr. 1680 zł na zapytanie, pojedynczy 150 zł, w parze 200 zł, medyczny 170 zł, online 300 zł/mies., dieta 300 zł. Pakiety ważne 6 mies., odwołanie 24 h.
 - Opinie cytowane dosłownie (wolno skracać, nie zmieniać słów). Twarze klientów ukryte. Bez danych zdrowotnych klientów.
 - Nie wymyślaj liczb, opinii ani efektów. Bez sztucznej pilności.
 - Tytuł „trener i dietetyk” zatwierdzony przez Kacpra.

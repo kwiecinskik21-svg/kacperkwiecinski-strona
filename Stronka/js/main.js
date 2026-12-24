@@ -16,18 +16,8 @@ if(rg){rg.oninput=function(){bf.style.clipPath='polygon(0 0,'+rg.value+'% 0,'+rg
 /* karuzela opinii */
 var car=document.getElementById('car');
 function go(d){car.scrollBy({left:d*Math.min(car.clientWidth*.8,440),behavior:'smooth'})}
-document.getElementById('prev').onclick=function(){go(-1);hold()};
-document.getElementById('next').onclick=function(){go(1);hold()};
-/* automatyczne przewijanie (pauza po interakcji; wyłączone przy reduced-motion) */
-var paused=false,holdT=null;
-function hold(){paused=true;clearTimeout(holdT);holdT=setTimeout(function(){paused=false},10000)}
-['mouseenter','focusin','touchstart','pointerdown','wheel'].forEach(function(ev){car.addEventListener(ev,hold,{passive:true})});
-car.addEventListener('mouseleave',function(){clearTimeout(holdT);holdT=setTimeout(function(){paused=false},1500)});
-var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduce){setInterval(function(){
-if(paused||document.hidden)return;
-var end=car.scrollLeft+car.clientWidth>=car.scrollWidth-8;
-if(end)car.scrollTo({left:0,behavior:'smooth'});else go(1)},4500)}
+document.getElementById('prev').onclick=function(){go(-1)};
+document.getElementById('next').onclick=function(){go(1)};
 
 /* certyfikaty */
 var md=document.getElementById('md'),ci=document.getElementById('ci');
@@ -53,7 +43,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var sb=f.querySelecto
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){
 if(r.ok){f.reset();done('Wysłano ✓',1);fa.textContent='Dziękuję! Odezwę się w ciągu 24 godzin, żeby umówić trening próbny.';fa.style.display='block';
 dataLayer.push({event:'formularz_wyslany'});
-}else throw 0}).catch(function(){done(lbl);fa.textContent='Nie udało się wysłać. Twoje dane zostały w formularzu. Napisz do mnie na Messengerze lub na kwiecinski.k21@gmail.com.';fa.style.display='block'})});
+}else throw 0}).catch(function(){done(lbl);var en=false;fa.innerHTML=en?'Could not send. Your details are still in the form. Call <a href="tel:+48531299123">+48 531 299 123</a> or message me on <a href="https://wa.me/48531299123" target="_blank" rel="noopener noreferrer">WhatsApp</a>.':'Nie udało się wysłać. Twoje dane zostały w formularzu. Zadzwoń: <a href="tel:+48531299123">531 299 123</a> albo napisz na <a href="https://wa.me/48531299123" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';fa.style.display='block';dataLayer.push({event:'formularz_blad'})})});
 
 /* mobile: zwijany cennik i certyfikaty */
 (function(){var mq=window.matchMedia('(max-width:900px)');
@@ -75,7 +65,9 @@ p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 window.addEventListener('resize',function(){if(window.innerWidth>900)set(false)});})();
 /* dolny pasek po przewinięciu hero + zdarzenie kliknięcia CTA */
-(function(){var m=document.querySelector('.mob'),h=document.querySelector('.hero,.sp-hero');if(m){if(!h||!('IntersectionObserver' in window)){m.classList.add('on')}else{new IntersectionObserver(function(e){m.classList.toggle('on',!e[0].isIntersecting)}).observe(h)}}
+(function(){var m=document.querySelector('.mob'),h=document.querySelector('.hero,.sp-hero'),k=document.getElementById('kontakt');if(m){if(!('IntersectionObserver' in window)){m.classList.add('on')}else{var hv=!!h,kv=false;var upd=function(){m.classList.toggle('on',!hv&&!kv)};upd();
+if(h)new IntersectionObserver(function(e){hv=e[e.length-1].isIntersecting;upd()}).observe(h);
+if(k)new IntersectionObserver(function(e){kv=e[e.length-1].isIntersecting;upd()}).observe(k)}}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href$="#kontakt"]');if(a){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_klik',cta:(a.textContent||'').trim()})}})})();
 
 /* prezentacja: odsłanianie sekcji + nawigacja ekranów */

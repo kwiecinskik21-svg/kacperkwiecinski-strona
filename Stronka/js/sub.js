@@ -24,7 +24,9 @@ p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 window.addEventListener('resize',function(){if(window.innerWidth>900)set(false)});})();
 /* dolny pasek po przewinięciu hero + zdarzenie kliknięcia CTA */
-(function(){var m=document.querySelector('.mob'),h=document.querySelector('.hero,.sp-hero');if(m){if(!h||!('IntersectionObserver' in window)){m.classList.add('on')}else{new IntersectionObserver(function(e){m.classList.toggle('on',!e[0].isIntersecting)}).observe(h)}}
+(function(){var m=document.querySelector('.mob'),h=document.querySelector('.hero,.sp-hero'),k=document.getElementById('kontakt');if(m){if(!('IntersectionObserver' in window)){m.classList.add('on')}else{var hv=!!h,kv=false;var upd=function(){m.classList.toggle('on',!hv&&!kv)};upd();
+if(h)new IntersectionObserver(function(e){hv=e[e.length-1].isIntersecting;upd()}).observe(h);
+if(k)new IntersectionObserver(function(e){kv=e[e.length-1].isIntersecting;upd()}).observe(k)}}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href$="#kontakt"]');if(a){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_klik',cta:(a.textContent||'').trim()})}})})();
 
 /* porównanie przed/po + galeria w powiększeniu */
@@ -41,3 +43,15 @@ lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
 lb.addEventListener('close',function(){items[i].focus()});
 })();
+
+/* formularz (Formspree) */
+(function(){var f=document.getElementById('f'),fa=document.getElementById('fa');if(!f)return;var en=document.documentElement.lang==='en';
+f.addEventListener('submit',function(e){e.preventDefault();var sb=f.querySelector('button[type=submit]');if(sb.getAttribute('aria-busy')==='true')return;var lbl=sb.textContent;sb.style.minWidth=sb.offsetWidth+'px';sb.setAttribute('aria-busy','true');sb.textContent=en?'Sending…':'Wysyłanie…';fa.style.display='none';function done(t,ok){sb.removeAttribute('aria-busy');sb.textContent=t;if(ok){sb.classList.add('ok');setTimeout(function(){sb.classList.remove('ok');sb.textContent=lbl},2500)}}
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){
+if(r.ok){f.reset();done(en?'Sent ✓':'Wysłano ✓',1);fa.textContent=en?'Thank you! I will get back to you within 24 hours to arrange your trial session.':'Dziękuję! Odezwę się w ciągu 24 godzin, żeby umówić trening próbny.';fa.style.display='block';
+dataLayer.push({event:'formularz_wyslany'});
+}else throw 0}).catch(function(){done(lbl);fa.innerHTML=en?'Could not send. Your details are still in the form. Call <a href="tel:+48531299123">+48 531 299 123</a> or message me on <a href="https://wa.me/48531299123" target="_blank" rel="noopener noreferrer">WhatsApp</a>.':'Nie udało się wysłać. Twoje dane zostały w formularzu. Zadzwoń: <a href="tel:+48531299123">531 299 123</a> albo napisz na <a href="https://wa.me/48531299123" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';fa.style.display='block';dataLayer.push({event:'formularz_blad'})})});})();
+/* przyciski oferty zaznaczają opcję w formularzu */
+Array.prototype.forEach.call(document.querySelectorAll('[data-cel]'),function(a){a.addEventListener('click',function(){var s=document.querySelector('select[name="cel_wspolpracy"]');if(s)s.value=a.getAttribute('data-cel')})});
+/* linki na stronę główną zachowują parametry adresu (np. gclid) */
+if(location.search)Array.prototype.forEach.call(document.querySelectorAll('a[href^="/#"]'),function(a){a.href='/'+location.search+a.getAttribute('href').slice(1)});

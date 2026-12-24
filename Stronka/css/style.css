@@ -605,3 +605,53 @@ p>a.link:only-child{display:inline-block;padding:6px 0}
 .story-sub{font:inherit!important;font-size:16px!important;color:var(--mut)!important;margin-top:12px}
 .cmp-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;background:rgba(8,11,9,.8);color:var(--txt);font-size:12px;padding:4px 12px;border-radius:99px;pointer-events:none}
 .story-note{font-size:13px!important;color:var(--mut)!important;font-style:italic;margin-top:8px!important}
+
+/* === Grudzień 2026: zdjęcia z sesji (kadry) === */
+.hero .ph img.kk-hero{object-position:50% 20%}
+.of-main.of-foto{grid-template-columns:1fr;align-content:start}
+.of-main img.kk-martwy{width:100%;height:auto;min-height:0;aspect-ratio:3/2;object-position:50% 50%}
+.sp-hero .sp-ph img.kk-technika{object-position:92% 50%}
+.sp-hero .sp-ph img.kk-sztanga{object-position:78% 50%}
+.sp-hero .sp-ph img.kk-portret{object-position:50% 10%}
+.sp-hero .sp-ph img.kk-rece{object-position:50% 18%}
+#kontakt .cport img.kk-lawka{object-position:50% 50%}
+@media(max-width:900px){
+.hero .ph img.kk-hero{object-position:50% 45%}
+.sp-hero .sp-ph img.kk-technika{object-position:95% 50%}
+.sp-hero .sp-ph img.kk-sztanga{object-position:85% 50%}
+.sp-hero .sp-ph img.kk-portret{object-position:50% 28%}
+.sp-hero .sp-ph img.kk-rece{object-position:50% 24%}
+}
+/* opinia pod przyciskami, dopisek przy suwaku */
+.sp-rate{margin-top:14px;font-size:15px}.sp-rate a{display:inline-block;padding:4px 0;color:var(--soft);text-decoration:none}.sp-rate a:hover{color:var(--lime)}
+.efekt{margin-top:8px;font-size:13px;color:var(--mut)!important}
+@media(min-width:901px){.rd-w{position:sticky;top:96px}.rd-w .rd-cmp{position:relative;top:auto}}
+/* formularz i kontakt bezpośredni */
+form input,form select,form textarea{font-size:16px}
+form input,form select,form textarea{border-color:#5E7266}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--lime)}
+.chk input:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.cmp:has(input:focus-visible){outline:3px solid var(--lime);outline-offset:3px}
+#fa a{color:inherit;text-decoration:underline}
+.contact .sp-links{margin-top:32px}
+.direct .ic-l{flex-wrap:wrap}
+.direct .ic-l a{display:inline-flex;align-items:center;gap:8px;width:auto;height:46px;padding:0 16px;border-radius:999px;border-color:#5E7266;color:var(--soft);opacity:1;text-decoration:none;font-size:14px}
+.direct .ic-l a:hover,.direct .ic-l a:focus-visible{color:var(--lime);border-color:var(--lime)}
+/* kroki: czytelne cyfry */
+.steps .k{color:var(--mut)}
+/* zamknięte menu poza kolejnością Tab; niższy baner cookies na telefonie */
+@media(max-width:900px){
+.nav .mpanel{visibility:hidden;transition:max-height .35s ease,visibility 0s .35s}
+.nav.open .mpanel{visibility:visible;transition:max-height .35s ease}
+#cb{padding:10px 12px}
+#cb .w{gap:8px}#cb .w>span{font-size:12px;line-height:1.35}
+#cb .w>span:last-child .btn{min-height:44px;font-size:14px}
+}
+/* hero główne na telefonie: dłuższy podtytuł, przycisk ma zostać na pierwszym ekranie */
+@media(max-width:900px){.hero .ph{height:50vh;max-height:470px}}
+/* formularz na podstronach: wyśrodkowana kolumna */
+.contact .two>div:only-child{grid-column:1/-1;width:100%;max-width:640px;justify-self:center;margin-inline:auto}
+/* hero dla kobiet: zdjęcie z podopieczną w prawej części, tekst go nie zakrywa */
+@media(min-width:901px){.sp-hero .sp-ph:has(img.kk-technika){left:36%;width:64%}.sp-hero .sp-ph img.kk-technika{object-position:5% 50%}}
+@media(min-width:901px) and (max-width:1200px){.sp-hero .sp-ph img.kk-technika{object-position:30% 50%}}
+@media(max-width:900px){.sp-hero .sp-ph img.kk-technika{object-position:45% 50%}}
