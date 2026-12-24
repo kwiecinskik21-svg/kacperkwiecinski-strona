@@ -649,9 +649,23 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--lime)}
 }
 /* hero główne na telefonie: dłuższy podtytuł, przycisk ma zostać na pierwszym ekranie */
 @media(max-width:900px){.hero .ph{height:50vh;max-height:470px}}
-/* formularz na podstronach: wyśrodkowana kolumna */
-.contact .two>div:only-child{grid-column:1/-1;width:100%;max-width:640px;justify-self:center;margin-inline:auto}
-/* hero dla kobiet: zdjęcie z podopieczną w prawej części, tekst go nie zakrywa */
-@media(min-width:901px){.sp-hero .sp-ph:has(img.kk-technika){left:36%;width:64%}.sp-hero .sp-ph img.kk-technika{object-position:5% 50%}}
-@media(min-width:901px) and (max-width:1200px){.sp-hero .sp-ph img.kk-technika{object-position:30% 50%}}
-@media(max-width:900px){.sp-hero .sp-ph img.kk-technika{object-position:45% 50%}}
+
+/* oferta ze zdjęciami: duża karta z pionem, obok online (pion z boku) i dietetyka (poziom) */
+.of.of-z{grid-template-columns:1fr 1fr}
+.of-z .of-main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.of-z .of-main img.kk-of1{width:100%;height:auto;min-height:0;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
+.of-z .of-side{padding:0;overflow:hidden}
+.of-z .of-t{padding:26px 28px;display:flex;flex-direction:column;flex:1}
+.of-z .of-on{display:grid;grid-template-columns:44% 1fr}
+.of-z .of-on img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:45% 50%}
+.of-z .of-di img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:900px){.of.of-z{grid-template-columns:1fr}.of-z .of-on{grid-template-columns:1fr}.of-z .of-on img{height:auto;aspect-ratio:4/5}.of-z .of-t{padding:22px}}
+/* zdjęcia przy formularzach */
+#kontakt .cport img.kk-c63{object-position:50% 30%}
+#kontakt .cport img.kk-c8,#kontakt .cport img.kk-c9,#kontakt .cport img.kk-c64{object-position:50% 35%}
+#kontakt .cport img.kk-c71{object-position:60% 50%}
+/* hero dla kobiet: widać trenera i podopieczną */
+@media(min-width:901px){.sp-hero .sp-ph:has(img.kk-para){left:40%;width:60%}.sp-hero .sp-ph img.kk-para{object-position:35% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}}
+@media(max-width:900px){.sp-hero .sp-ph img.kk-para{height:auto;aspect-ratio:6/5;object-position:45% 50%}}
+/* 71 (poziome, laptop po lewej): całe zdjęcie zamiast przycięcia */
+@media(min-width:901px){#kontakt .cport:has(img.kk-c71){display:flex;align-items:center}#kontakt .cport img.kk-c71{height:auto;-webkit-mask-image:radial-gradient(ellipse 68% 62% at 56% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 68% 62% at 56% 50%,#000 60%,transparent 100%)}}
